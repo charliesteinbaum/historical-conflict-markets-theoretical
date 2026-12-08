@@ -4,7 +4,6 @@ import {
   SPEEDS,
   expand,
   idxAt,
-  winner,
   viewWindow,
   geometry,
   buildPath,
@@ -63,8 +62,6 @@ const els = {
   deltas: $("event-deltas"),
   rows: $("rows"),
   rules: $("rules"),
-  tableBody: document.querySelector("#market-table tbody"),
-  theme: $("theme-toggle"),
 };
 
 function seriesOf(war) {
@@ -522,12 +519,6 @@ function render() {
   });
 
   els.rules.textContent = war.r;
-
-  [...els.tableBody.children].forEach((tr, i) => {
-    const on = i === state.wi;
-    if (on) tr.setAttribute("aria-current", "true");
-    else tr.removeAttribute("aria-current");
-  });
 }
 
 function buildChrome() {
@@ -549,39 +540,6 @@ function buildChrome() {
     });
     els.speeds.appendChild(btn);
   }
-
-  for (const [i, w] of WARS.entries()) {
-    const tr = document.createElement("tr");
-    tr.tabIndex = 0;
-    const cells = [w.name, w.span, w.o.join(" · "), w.ongoing ? "Ongoing" : winner(w)];
-    cells.forEach((value, col) => {
-      const td = document.createElement("td");
-      td.textContent = value;
-      if (col === 3) {
-        td.className = "result" + (w.ongoing ? " ongoing" : "");
-      }
-      tr.appendChild(td);
-    });
-    const open = () => selectWar(i, { scroll: true });
-    tr.addEventListener("click", open);
-    tr.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        open();
-      }
-    });
-    els.tableBody.appendChild(tr);
-  }
-}
-
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem("hcm-theme", theme); } catch { /* private mode */ }
-  const light = theme === "light";
-  els.theme.setAttribute("aria-pressed", String(light));
-  els.theme.textContent = light ? "Dark mode" : "Light mode";
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = light ? "#f3f5f8" : "#0a0e14";
 }
 
 function init() {
@@ -618,11 +576,6 @@ function init() {
     state.hoverT = null;
     render();
   });
-  els.theme.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    applyTheme(next);
-    render();
-  });
 
   const box = els.box;
   const measure = () => {
@@ -632,7 +585,6 @@ function init() {
     render();
   };
   state.W = Math.max(280, Math.round(box.clientWidth || 900));
-  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   render();
   if (typeof ResizeObserver !== "undefined") {
     const ro = new ResizeObserver(measure);

@@ -11,4 +11,4 @@ Open `index.html` from any static server. GitHub Pages can publish this site wit
 - 21 theoretical “Who wins?” markets, from the Napoleonic Wars through the Russia–Ukraine war
 - Step charts, event markers with tooltips, and a crosshair
 - Range windows, play / pause, a scrubber, and playback speed
-- Resolution rules, notes on the method, and a table of every market
+- Resolution rules and notes on how the odds were estimated

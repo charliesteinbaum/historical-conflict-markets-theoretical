@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,29 +8,11 @@
   <meta name="theme-color" content="#0a0e14">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    try {
-      var saved = localStorage.getItem("hcm-theme");
-      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
-    } catch (e) {}
-  </script>
 </head>
 <body>
   <a class="skip" href="#market">Skip to the market</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <div>
-        <p class="eyebrow">Illustrative estimates · 1803–2026 · not real markets</p>
-        <h1>Historical Conflict Markets (Theoretical)</h1>
-        <p class="lede">Polymarket-style replays of 21 major wars since 1803: how a betting market might have priced each side as events unfolded, using only what people knew at the time. Theoretical, illustrative estimates; not real market data.</p>
-      </div>
-      <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">Light mode</button>
-    </div>
-  </header>
-
   <main class="wrap">
-    <section id="market" aria-labelledby="market-heading">
-      <h2 id="market-heading">Pick a war and replay it</h2>
+    <section id="market" aria-label="War market">
       <div class="card" id="card">
         <div class="toolbar">
           <div class="war-nav">
@@ -55,7 +37,7 @@
           </svg>
           <div>
             <p id="cat" class="cat"></p>
-            <h3 id="question" class="question"></h3>
+            <h1 id="question" class="question"></h1>
           </div>
         </div>
         <div class="divider"><span>Polymarket-style replay · estimated odds</span></div>
@@ -117,24 +99,6 @@
       <aside class="callout" role="note">
         <p>Theoretical and illustrative. No real market data, no trading, and no link to any real prediction market.</p>
       </aside>
-    </section>
-
-    <section id="markets" aria-labelledby="markets-heading">
-      <h2 id="markets-heading">Markets in this tool</h2>
-      <div class="table-scroll">
-        <table id="market-table">
-          <caption>Select a row to open that war. Results follow each market’s rule. Odds are illustrative.</caption>
-          <thead>
-            <tr>
-              <th scope="col">War</th>
-              <th scope="col">Years</th>
-              <th scope="col">Outcomes</th>
-              <th scope="col">Result</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
     </section>
   </main>
 
