@@ -1,4 +1,4 @@
-import { WARS } from "./data.js?v=4";
+import { WARS } from "./data.js?v=5";
 import {
   DAY,
   SPEEDS,
@@ -15,7 +15,7 @@ import {
   fmtP,
   cents,
   move,
-} from "./model.js?v=4";
+} from "./model.js?v=5";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const INITIAL = Math.max(0, WARS.findIndex((w) => w.id === "civilwar"));
@@ -27,7 +27,9 @@ const state = {
   dur: 30,
   range: "All",
   hoverT: null,
+  hoverSnap: null,
   pinT: null,
+  pinSnap: null,
   hl: null,
   W: 900,
 };
@@ -90,8 +92,11 @@ function cssColor(name, fallback) {
   return v || fallback;
 }
 
-function palette() {
-  return [cssColor("--s0", "#5AA9F6"), cssColor("--s1", "#F5A524"), cssColor("--s2", "#A3ABBA")];
+const FALLBACK_COLORS = ["#5AA9F6", "#F5A524", "#A3ABBA"];
+
+function sideColors(war) {
+  const assigned = war.c || [];
+  return war.o.map((_, i) => assigned[i] || FALLBACK_COLORS[Math.min(i, FALLBACK_COLORS.length - 1)]);
 }
 
 function svgEl(name, attrs, parent) {
@@ -139,7 +144,9 @@ function selectWar(i, opts = {}) {
   stopLoop();
   state.range = "All";
   state.hoverT = null;
+  state.hoverSnap = null;
   state.pinT = null;
+  state.pinSnap = null;
   state.hl = null;
   render();
   const market = document.getElementById("market");
@@ -157,7 +164,9 @@ function togglePlay() {
     return;
   }
   state.pinT = null;
+  state.pinSnap = null;
   state.hoverT = null;
+  state.hoverSnap = null;
   if (state.now >= end) state.now = start;
   state.playing = true;
   startLoop();
@@ -174,7 +183,9 @@ function layoutOf() {
   const T = Math.min(state.now, state.hoverT ?? state.pinT ?? state.now);
   const ei = idxAt(pts, T);
   const showCross = state.hoverT !== null || state.pinT !== null;
-  return { war, pts, ...win, ...geo, x, y, T, ei, ev: pts[ei], prev: ei > 0 ? pts[ei - 1] : null, showCross };
+  const snapI = state.hoverT !== null ? state.hoverSnap : (state.pinT !== null ? state.pinSnap : null);
+  const snapText = snapI != null && pts[snapI] ? pts[snapI].text : null;
+  return { war, pts, ...win, ...geo, x, y, T, ei, ev: pts[ei], prev: ei > 0 ? pts[ei - 1] : null, showCross, snapText };
 }
 
 function pointerSample(e) {
@@ -196,24 +207,49 @@ function timeAt(sample, L) {
   });
 }
 
+function applyHit(sample, hit) {
+  if (sample.pointerType === "mouse") {
+    state.hoverT = hit.t;
+    state.hoverSnap = hit.snapped ? hit.i : null;
+    return;
+  }
+  if (!sample.buttons && sample.kind !== "down") return;
+  state.hoverT = null;
+  state.hoverSnap = null;
+  if (hit.snapped) {
+    state.pinT = hit.t;
+    state.pinSnap = hit.i;
+  } else {
+    state.pinT = null;
+    state.pinSnap = null;
+  }
+}
+
 function onPointerMove(sample) {
   const L = layoutOf();
-  const t = timeAt(sample, L);
-  if (t === null) return;
-  if (sample.pointerType === "mouse") state.hoverT = t;
-  else if (sample.buttons) state.pinT = t;
-  else return;
+  const hit = timeAt(sample, L);
+  if (!hit) return;
+  if (sample.pointerType === "mouse") {
+    state.hoverT = hit.t;
+    state.hoverSnap = hit.snapped ? hit.i : null;
+  } else if (sample.buttons) {
+    applyHit(sample, hit);
+  } else return;
   render();
 }
 
 function onPointerDown(sample) {
   const L = layoutOf();
-  const t = timeAt(sample, L);
-  if (t === null) return;
+  const hit = timeAt(sample, L);
+  if (!hit) return;
   state.playing = false;
   stopLoop();
-  state.pinT = t;
-  if (sample.pointerType !== "mouse") state.hoverT = null;
+  if (sample.pointerType !== "mouse") {
+    applyHit({ ...sample, kind: "down", buttons: 1 }, hit);
+  } else {
+    state.pinT = hit.t;
+    state.pinSnap = hit.snapped ? hit.i : null;
+  }
   render();
 }
 
@@ -399,11 +435,17 @@ function renderTooltip(L) {
   }
   tip.hidden = false;
   tip.replaceChildren();
+  if (L.snapText) {
+    const title = document.createElement("div");
+    title.className = "tip-title";
+    title.textContent = L.snapText;
+    tip.appendChild(title);
+  }
   const date = document.createElement("div");
   date.className = "tip-date";
   date.textContent = fmtDate(L.T);
   tip.appendChild(date);
-  const colors = palette();
+  const colors = sideColors(L.war);
   L.war.o.forEach((name, i) => {
     const row = document.createElement("div");
     row.className = "tip-row";
@@ -423,17 +465,16 @@ function renderTooltip(L) {
   });
 
   const boxW = (els.box && els.box.clientWidth) || L.W;
+  const margin = 8;
+  const maxW = Math.max(120, Math.min(280, boxW - margin * 2));
+  tip.style.maxWidth = maxW + "px";
   const scale = boxW / L.W;
   const px = L.x(L.T) * scale;
-  const tipW = tip.offsetWidth || 180;
-  const tipLeft = px > boxW * 0.6;
-  if (tipLeft) {
-    tip.style.left = "auto";
-    tip.style.right = Math.max(8, boxW - px + 10) + "px";
-  } else {
-    tip.style.right = "auto";
-    tip.style.left = Math.max(8, Math.min(px + 10, boxW - tipW - 8)) + "px";
-  }
+  const tipW = Math.min(tip.offsetWidth || 180, maxW);
+  let left = px > boxW * 0.55 ? px - tipW - 10 : px + 10;
+  left = Math.max(margin, Math.min(left, boxW - tipW - margin));
+  tip.style.right = "auto";
+  tip.style.left = left + "px";
 }
 
 function renderMark(count, colors) {
@@ -446,8 +487,8 @@ function renderMark(count, colors) {
 
 function render() {
   const L = layoutOf();
-  const colors = palette();
   const { war } = L;
+  const colors = sideColors(war);
 
   if (els.select) {
     if (els.select.value !== war.id) els.select.value = war.id;
@@ -468,6 +509,7 @@ function render() {
     const dot = child(item, ".dot");
     const pct = child(item, ".legend-pct");
     if (dot) dot.style.background = colors[i];
+    if (pct) pct.style.color = colors[i];
     setText(pct, fmtP(L.ev.v[i]));
   });
 
@@ -544,7 +586,9 @@ function render() {
     const v = L.ev.v[i];
     const dd = L.prev ? move(L.prev.v[i], v) : 0;
     const c = cents(v);
-    setText(child(row, ".big"), fmtP(v));
+    const big = child(row, ".big");
+    if (big) big.style.color = colors[i];
+    setText(big, fmtP(v));
     const delta = child(row, ".delta");
     if (delta) {
       delta.textContent = dd !== 0 ? (dd > 0 ? "▲ " : "▼ ") + Math.abs(dd) + "%" : "";
@@ -597,12 +641,15 @@ function init() {
     state.playing = false;
     stopLoop();
     state.pinT = null;
+    state.pinSnap = null;
     state.hoverT = null;
+    state.hoverSnap = null;
     state.now = Number(els.scrub.value);
     render();
   });
   bind(els.unpin, "click", () => {
     state.pinT = null;
+    state.pinSnap = null;
     render();
   });
   bind(els.svg, "pointermove", (e) => onPointerMove(pointerSample(e)));
@@ -611,8 +658,19 @@ function init() {
     if ((e.pointerType || "mouse") !== "mouse") return;
     if (state.hoverT === null) return;
     state.hoverT = null;
+    state.hoverSnap = null;
     render();
   });
+  document.addEventListener("pointerdown", (e) => {
+    if ((e.pointerType || "mouse") === "mouse") return;
+    if (els.svg && (e.target === els.svg || els.svg.contains(e.target))) return;
+    if (state.pinT === null && state.hoverT === null) return;
+    state.pinT = null;
+    state.pinSnap = null;
+    state.hoverT = null;
+    state.hoverSnap = null;
+    render();
+  }, true);
 
   const box = els.box;
   const measure = () => {

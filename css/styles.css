@@ -228,12 +228,24 @@ h2 {
   padding: 7px 10px;
   font-size: 12px;
   pointer-events: none;
-  min-width: 160px;
-  max-width: min(280px, 72vw);
+  min-width: 0;
+  width: max-content;
+  max-width: min(280px, calc(100% - 16px));
   box-shadow: var(--shadow);
 }
 
 .tooltip[hidden] { display: none; }
+
+.tip-title {
+  margin: 0 0 4px;
+  font-weight: 650;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 
 .tip-date { color: var(--sub); margin-bottom: 4px; }
 

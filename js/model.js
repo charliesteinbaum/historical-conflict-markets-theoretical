@@ -157,15 +157,18 @@ export function visibleTicks(d0, d1, x, padL, padR, W, narrow) {
 export function timeFromPointer({ px, py, d0, d1, visEnd, padL, pw, axisY, markers, x }) {
   let t = pw === 0 || d1 === d0 ? d0 : d0 + ((px - padL) / pw) * (d1 - d0);
   t = Math.max(d0, Math.min(visEnd, t));
-  const th = py > axisY - 18 ? 14 : 6;
+  const SNAP = 8;
   let best = -1;
-  let bd = th;
+  let bestDx = SNAP + 1;
   for (const m of markers) {
     const dx = Math.abs(x(m.t) - px);
-    if (dx < bd) { bd = dx; best = m.i; }
+    if (dx <= SNAP && dx < bestDx) { bestDx = dx; best = m.i; }
   }
-  if (best >= 0) t = markers.find((m) => m.i === best).t;
-  return t;
+  if (best >= 0) {
+    const marker = markers.find((m) => m.i === best);
+    return { t: marker.t, snapped: true, i: best };
+  }
+  return { t, snapped: false, i: null };
 }
 
 export function statusText(war, now, end, playing) {

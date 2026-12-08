@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#12171F"/>
-  <path d="M5 23 L12 9 L16 17 L22 7 L27 23" fill="none" stroke="#5AA9F6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="22" cy="7" r="2" fill="#F5A524"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="United States flag">
+  <rect width="16" height="16" fill="#FFFFFF"/>
+  <rect width="16" height="3" y="0" fill="#B22234"/>
+  <rect width="16" height="3" y="6" fill="#B22234"/>
+  <rect width="16" height="4" y="12" fill="#B22234"/>
+  <rect width="7" height="6" fill="#3C3B6E"/>
 </svg>

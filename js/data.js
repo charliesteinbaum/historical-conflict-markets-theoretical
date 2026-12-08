@@ -1,7 +1,9 @@
 /* Theoretical series for the static replay.
-   Probabilities are illustrative estimates, not real market data. */
+   Probabilities are illustrative estimates, not real market data.
+   Each `c` entry is that side's flag color on the dark chart, in the same order as `o`.
+ */
 export const WARS = [
-{ id: "napoleonic", name: "Napoleonic Wars", q: "Who wins the Napoleonic Wars?", span: "1803–1815", cat: "1800s · Europe", o: ["France (Napoleon)", "Coalition"], r: "Resolves to the side left standing when the wars end; a Napoleon still ruling France with his conquests largely intact counts as France.", pts: [
+{ id: "napoleonic", name: "Napoleonic Wars", q: "Who wins the Napoleonic Wars?", span: "1803–1815", cat: "1800s · Europe", o: ["France (Napoleon)", "Coalition"], c: ["#6B9BFF", "#FF5C5C"], r: "Resolves to the side left standing when the wars end; a Napoleon still ruling France with his conquests largely intact counts as France.", pts: [
 ["1803-05-18",50,"Britain declares war on France, ending the Peace of Amiens. Napoleon masses an invasion army at Boulogne."],
 ["1804-12-02",52,"Napoleon crowns himself Emperor at Notre-Dame; the regime looks stable and popular."],
 ["1805-08-09",47,"Austria joins Britain and Russia in the Third Coalition, threatening France on two fronts."],
@@ -36,7 +38,7 @@ export const WARS = [
 ["1815-06-16",28,"Ligny: Napoleon beats the Prussians, while Ney fights Wellington to a draw at Quatre Bras."],
 ["1815-06-18",3,"Waterloo: Wellington and Blücher destroy Napoleon's army."],
 ["1815-06-22",0,"Napoleon abdicates a second time. Market resolves: Coalition."]]},
-{ id: "1812", name: "War of 1812", q: "Who wins the War of 1812?", span: "1812–1815", cat: "1800s · Americas", o: ["United States", "Britain", "Status quo / draw"], r: "Resolves to the US or Britain if the peace gives either side territory or its main war aims; a return to prewar borders resolves Status quo.", pts: [
+{ id: "1812", name: "War of 1812", q: "Who wins the War of 1812?", span: "1812–1815", cat: "1800s · Americas", o: ["United States", "Britain", "Status quo / draw"], c: ["#FF6B6B", "#8AA4FF", "#C5CDD8"], r: "Resolves to the US or Britain if the peace gives either side territory or its main war aims; a return to prewar borders resolves Status quo.", pts: [
 ["1812-06-18",[35,30],"The US declares war over impressment and trade restrictions. Many in Washington expect an easy conquest of Canada."],
 ["1812-08-16",[25,38],"General Hull surrenders Detroit to Brock and Tecumseh without a fight."],
 ["1812-08-19",[28,36],"USS Constitution destroys HMS Guerriere, a shock to British naval prestige."],
@@ -56,7 +58,7 @@ export const WARS = [
 ["1814-12-24",[4,4],"Treaty of Ghent signed on status quo terms. News will take weeks to cross the Atlantic."],
 ["1815-01-08",[5,3],"New Orleans: Jackson decisively repels a British assault, unaware that peace has been signed."],
 ["1815-02-16",[0,0],"The Senate unanimously ratifies the Treaty of Ghent. Market resolves: Status quo / draw."]]},
-{ id: "mexam", name: "Mexican-American War", q: "Who wins the Mexican-American War?", span: "1846–1848", cat: "1800s · Americas", o: ["United States", "Mexico"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
+{ id: "mexam", name: "Mexican-American War", q: "Who wins the Mexican-American War?", span: "1846–1848", cat: "1800s · Americas", o: ["United States", "Mexico"], c: ["#8A7BFF", "#3EE08A"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
 ["1846-04-25",62,"Thornton Affair: Mexican cavalry ambush a US patrol north of the Rio Grande. Some European observers rate Mexico's larger army as an even match."],
 ["1846-05-09",72,"Taylor wins at Palo Alto (May 8) and Resaca de la Palma, driving Mexican forces across the Rio Grande."],
 ["1846-05-13",74,"Congress declares war on Mexico."],
@@ -70,7 +72,7 @@ export const WARS = [
 ["1847-09-14",95,"After Chapultepec falls (Sep 13), US troops occupy Mexico City."],
 ["1848-02-02",98,"Treaty of Guadalupe Hidalgo signed: Mexico cedes about half its territory."],
 ["1848-03-10",100,"The US Senate ratifies the treaty. Market resolves: United States."]]},
-{ id: "crimean", name: "Crimean War", q: "Who wins the Crimean War?", span: "1853–1856", cat: "1800s · Europe", o: ["Allies (Ottomans, UK, France)", "Russia"], r: "Resolves to the side whose terms the peace settlement reflects.", pts: [
+{ id: "crimean", name: "Crimean War", q: "Who wins the Crimean War?", span: "1853–1856", cat: "1800s · Europe", o: ["Allies (Ottomans, UK, France)", "Russia"], c: ["#FF5C5C", "#7A90FF"], r: "Resolves to the side whose terms the peace settlement reflects.", pts: [
 ["1853-10-23",35,"Fighting opens on the Danube after the Ottoman declaration of war. Alone, the Ottomans look outmatched."],
 ["1853-11-30",30,"Sinope: Russia's Black Sea Fleet annihilates an Ottoman squadron, inflaming British and French opinion."],
 ["1854-03-28",58,"Britain and France declare war on Russia."],
@@ -89,7 +91,7 @@ export const WARS = [
 ["1855-12-28",85,"Austria delivers an ultimatum threatening to join the war."],
 ["1856-01-16",93,"Russia accepts the Austrian terms as a basis for peace."],
 ["1856-03-30",100,"Treaty of Paris: the Black Sea is neutralized. Market resolves: Allies."]]},
-{ id: "civilwar", name: "US Civil War", q: "Who wins the US Civil War?", span: "1861–1865", cat: "1800s · Americas", o: ["Union", "Confederacy"], r: "Resolves Union if the Confederacy is defeated and the Union restored; resolves Confederacy if it wins independence by arms or negotiation.", pts: [
+{ id: "civilwar", name: "US Civil War", q: "Who wins the US Civil War?", span: "1861–1865", cat: "1800s · Americas", o: ["Union", "Confederacy"], c: ["#7AABFF", "#FF6B6B"], r: "Resolves Union if the Confederacy is defeated and the Union restored; resolves Confederacy if it wins independence by arms or negotiation.", pts: [
 ["1861-04-12",55,"Confederates fire on Fort Sumter. Many on both sides expect a short war; Europe doubts the North can conquer so vast a region."],
 ["1861-04-17",53,"Virginia secedes, soon followed by Arkansas, North Carolina and Tennessee."],
 ["1861-07-21",42,"First Bull Run: the Union army is routed and flees to Washington. Hopes of a 90-day war are gone."],
@@ -121,7 +123,7 @@ export const WARS = [
 ["1865-02-03",90,"The Hampton Roads peace conference fails; Lincoln insists on reunion and emancipation."],
 ["1865-04-03",97,"Union troops enter Richmond after Lee abandons Petersburg."],
 ["1865-04-09",100,"Lee surrenders at Appomattox Court House. Market resolves: Union."]]},
-{ id: "austroprussian", name: "Austro-Prussian War", q: "Who wins the Austro-Prussian War?", span: "1866", cat: "1800s · Europe", o: ["Prussia (and Italy)", "Austria (and allies)"], r: "Resolves to the side whose terms the peace reflects.", pts: [
+{ id: "austroprussian", name: "Austro-Prussian War", q: "Who wins the Austro-Prussian War?", span: "1866", cat: "1800s · Europe", o: ["Prussia (and Italy)", "Austria (and allies)"], c: ["#5ED0E6", "#FF4B55"], r: "Resolves to the side whose terms the peace reflects.", pts: [
 ["1866-06-14",42,"The German Confederation votes to mobilize against Prussia. Most observers favor Austria and its German allies."],
 ["1866-06-16",46,"Prussian troops invade Saxony, Hanover and Hesse-Kassel."],
 ["1866-06-24",40,"Custoza: Austria defeats Prussia's ally Italy."],
@@ -130,7 +132,7 @@ export const WARS = [
 ["1866-07-20",86,"Lissa: Austria's navy beats Italy's, a consolation that changes nothing in Bohemia."],
 ["1866-07-26",96,"Preliminary Peace of Nikolsburg."],
 ["1866-08-23",100,"Peace of Prague: Austria is excluded from German affairs. Market resolves: Prussia."]]},
-{ id: "francoprussian", name: "Franco-Prussian War", q: "Who wins the Franco-Prussian War?", span: "1870–1871", cat: "1800s · Europe", o: ["Prussia & German states", "France"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
+{ id: "francoprussian", name: "Franco-Prussian War", q: "Who wins the Franco-Prussian War?", span: "1870–1871", cat: "1800s · Europe", o: ["Prussia & German states", "France"], c: ["#5ED0E6", "#FF6A5C"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
 ["1870-07-19",42,"France declares war. Paris crowds cry 'To Berlin!' and many observers rate the French army, with its chassepot rifle, the favorite."],
 ["1870-08-02",40,"French troops take Saarbrücken in a minor skirmish, hailed in Paris."],
 ["1870-08-06",62,"Wörth and Spicheren: German armies win on both wings and invade Alsace and Lorraine."],
@@ -146,7 +148,7 @@ export const WARS = [
 ["1871-01-18",95,"The German Empire is proclaimed in the Hall of Mirrors at Versailles."],
 ["1871-01-28",98,"An armistice is signed as Paris capitulates."],
 ["1871-05-10",100,"Treaty of Frankfurt: France cedes Alsace-Lorraine. Market resolves: Prussia & German states."]]},
-{ id: "russojapanese", name: "Russo-Japanese War", q: "Who wins the Russo-Japanese War?", span: "1904–1905", cat: "1900s · Asia", o: ["Japan", "Russia"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
+{ id: "russojapanese", name: "Russo-Japanese War", q: "Who wins the Russo-Japanese War?", span: "1904–1905", cat: "1900s · Asia", o: ["Japan", "Russia"], c: ["#FF5B6A", "#7A90FF"], r: "Resolves to the side whose terms the peace treaty reflects.", pts: [
 ["1904-02-08",30,"Japan's surprise torpedo attack on the Russian fleet at Port Arthur. Most Western observers expect the Russian giant to prevail."],
 ["1904-04-13",36,"The battleship Petropavlovsk hits a mine and Admiral Makarov, Russia's best naval commander, is killed."],
 ["1904-05-01",45,"Battle of the Yalu: an Asian army defeats a European one on land, a global shock."],
@@ -161,7 +163,7 @@ export const WARS = [
 ["1905-06-08",92,"President Roosevelt offers to mediate, and both sides accept."],
 ["1905-08-09",88,"Talks open at Portsmouth; Russia refuses to pay an indemnity and talks nearly collapse."],
 ["1905-09-05",100,"Treaty of Portsmouth: Japan gains Port Arthur, southern Sakhalin and a free hand in Korea. Market resolves: Japan."]]},
-{ id: "ww1", name: "World War I", q: "Who wins World War I?", span: "1914–1918", cat: "1900s · World", o: ["Allies (Entente)", "Central Powers", "Negotiated peace"], r: "Resolves to the alliance that dictates the armistice terms; a compromise peace without a clear victor resolves Negotiated peace.", pts: [
+{ id: "ww1", name: "World War I", q: "Who wins World War I?", span: "1914–1918", cat: "1900s · World", o: ["Allies (Entente)", "Central Powers", "Negotiated peace"], c: ["#6B9BFF", "#FF4E4E", "#C5CDD8"], r: "Resolves to the alliance that dictates the armistice terms; a compromise peace without a clear victor resolves Negotiated peace.", pts: [
 ["1914-07-28",[42,40],"Austria-Hungary declares war on Serbia. Few expect a long war; many think it will be over by Christmas."],
 ["1914-08-04",[50,40],"Germany invades Belgium and Britain declares war."],
 ["1914-08-30",[40,48],"Tannenberg: a Russian army is destroyed in East Prussia while German armies sweep toward Paris."],
@@ -198,7 +200,7 @@ export const WARS = [
 ["1918-11-03",[95,1],"Austria-Hungary signs an armistice."],
 ["1918-11-09",[97,1],"Kaiser Wilhelm II abdicates."],
 ["1918-11-11",[100,0],"Armistice on the Western Front. Market resolves: Allies."]]},
-{ id: "ww2eu", name: "World War II (Europe)", q: "Who wins World War II in Europe?", span: "1939–1945", cat: "1900s · World", o: ["Allies", "Axis", "Negotiated peace"], r: "Resolves Allies on Germany's defeat, Axis on Allied capitulation; a compromise peace leaving Nazi Germany in power resolves Negotiated peace.", pts: [
+{ id: "ww2eu", name: "World War II (Europe)", q: "Who wins World War II in Europe?", span: "1939–1945", cat: "1900s · World", o: ["Allies", "Axis", "Negotiated peace"], c: ["#7AABFF", "#FF4E4E", "#C5CDD8"], r: "Resolves Allies on Germany's defeat, Axis on Allied capitulation; a compromise peace leaving Nazi Germany in power resolves Negotiated peace.", pts: [
 ["1939-09-01",[45,25],"Germany invades Poland."],
 ["1939-09-03",[50,22],"Britain and France declare war on Germany."],
 ["1939-09-17",[44,26],"The Soviet Union invades Poland from the east."],
@@ -236,7 +238,7 @@ export const WARS = [
 ["1945-03-07",[97,1],"US troops capture the bridge at Remagen and cross the Rhine."],
 ["1945-04-30",[99,0],"Hitler kills himself as Soviet troops storm Berlin."],
 ["1945-05-08",[100,0],"Germany's unconditional surrender takes effect: V-E Day. Market resolves: Allies."]]},
-{ id: "ww2pac", name: "World War II (Pacific)", q: "Who wins the Pacific War?", span: "1941–1945", cat: "1900s · World", o: ["Allies", "Japan", "Negotiated peace"], r: "Resolves Allies on Japan's surrender, Japan on an Allied withdrawal from the war; a compromise peace leaving Japan's empire partly intact resolves Negotiated peace.", pts: [
+{ id: "ww2pac", name: "World War II (Pacific)", q: "Who wins the Pacific War?", span: "1941–1945", cat: "1900s · World", o: ["Allies", "Japan", "Negotiated peace"], c: ["#7AABFF", "#FF5B6A", "#C5CDD8"], r: "Resolves Allies on Japan's surrender, Japan on an Allied withdrawal from the war; a compromise peace leaving Japan's empire partly intact resolves Negotiated peace.", pts: [
 ["1941-12-07",[55,15],"Pearl Harbor: Japan cripples the US Pacific Fleet and strikes across Southeast Asia, hoping for a negotiated peace."],
 ["1941-12-10",[50,18],"The Prince of Wales and Repulse are sunk off Malaya; Guam falls."],
 ["1941-12-25",[49,19],"Hong Kong surrenders."],
@@ -265,7 +267,7 @@ export const WARS = [
 ["1945-08-09",[98,1],"The Soviet Union attacks in Manchuria and a second bomb hits Nagasaki."],
 ["1945-08-15",[99,0],"Emperor Hirohito announces Japan's surrender by radio."],
 ["1945-09-02",[100,0],"Formal surrender aboard USS Missouri. Market resolves: Allies."]]},
-{ id: "korea", name: "Korean War", q: "Who wins the Korean War?", span: "1950–1953", cat: "1900s · Asia", o: ["UN / South Korea", "North Korea & China", "Armistice / stalemate"], r: "Resolves to the side that unifies Korea on its terms; an armistice near the prewar line resolves Armistice / stalemate.", pts: [
+{ id: "korea", name: "Korean War", q: "Who wins the Korean War?", span: "1950–1953", cat: "1900s · Asia", o: ["UN / South Korea", "North Korea & China", "Armistice / stalemate"], c: ["#4C9FE0", "#FF4450", "#C5CDD8"], r: "Resolves to the side that unifies Korea on its terms; an armistice near the prewar line resolves Armistice / stalemate.", pts: [
 ["1950-06-25",[30,60],"North Korea invades the South across the 38th parallel."],
 ["1950-06-27",[45,45],"The UN Security Council calls on members to help South Korea; Truman orders US air and naval support."],
 ["1950-06-28",[40,50],"Seoul falls."],
@@ -292,7 +294,7 @@ export const WARS = [
 ["1953-06-08",[6,4],"Agreement on voluntary POW repatriation removes the main obstacle."],
 ["1953-06-18",[7,4],"Syngman Rhee frees about 27,000 anti-communist prisoners, nearly derailing the deal."],
 ["1953-07-27",[0,0],"The armistice is signed at Panmunjom, near the prewar line. Market resolves: Armistice / stalemate."]]},
-{ id: "vietnam", name: "Vietnam War", q: "Who wins the Vietnam War?", span: "1964–1975", cat: "1900s · Asia", o: ["US & South Vietnam", "North Vietnam"], r: "Resolves US & South Vietnam if the Saigon government survives as an independent state; North Vietnam if the country is unified under Hanoi.", pts: [
+{ id: "vietnam", name: "Vietnam War", q: "Who wins the Vietnam War?", span: "1964–1975", cat: "1900s · Asia", o: ["US & South Vietnam", "North Vietnam"], c: ["#7AABFF", "#FF5348"], r: "Resolves US & South Vietnam if the Saigon government survives as an independent state; North Vietnam if the country is unified under Hanoi.", pts: [
 ["1964-08-07",70,"Congress passes the Gulf of Tonkin Resolution after reported clashes with North Vietnamese boats."],
 ["1965-02-07",64,"The Viet Cong attack the US base at Pleiku; South Vietnam's government is unstable after repeated coups."],
 ["1965-03-08",70,"US Marines land at Da Nang, days after the Rolling Thunder bombing campaign begins."],
@@ -319,7 +321,7 @@ export const WARS = [
 ["1975-03-30",6,"Hue (Mar 26) and Da Nang fall as South Vietnam's army disintegrates."],
 ["1975-04-21",3,"President Thieu resigns."],
 ["1975-04-30",0,"North Vietnamese tanks enter Saigon. Market resolves: North Vietnam."]]},
-{ id: "sixday", name: "Six-Day War", q: "Who wins the Six-Day War?", span: "1967", cat: "1900s · Middle East", o: ["Israel", "Egypt, Syria & Jordan"], r: "Resolves to the side that holds the field when the fighting stops; the market opened during the May 1967 crisis.", pts: [
+{ id: "sixday", name: "Six-Day War", q: "Who wins the Six-Day War?", span: "1967", cat: "1900s · Middle East", o: ["Israel", "Egypt, Syria & Jordan"], c: ["#6AA6FF", "#FF5A52"], r: "Resolves to the side that holds the field when the fighting stops; the market opened during the May 1967 crisis.", pts: [
 ["1967-05-15",62,"Egypt moves large forces into Sinai amid false Soviet reports of Israeli troops massing on Syria's border."],
 ["1967-05-19",58,"UN peacekeepers withdraw from Sinai at Nasser's request."],
 ["1967-05-22",52,"Nasser closes the Straits of Tiran to Israeli shipping. Fear of annihilation grips Israel and Jews abroad."],
@@ -331,7 +333,7 @@ export const WARS = [
 ["1967-06-08",97,"Israel reaches the Suez Canal and Egypt accepts a ceasefire."],
 ["1967-06-09",98,"Israel storms the Golan Heights; Nasser offers to resign."],
 ["1967-06-10",100,"A ceasefire with Syria ends the war. Market resolves: Israel."]]},
-{ id: "yomkippur", name: "Yom Kippur War", q: "Who wins the Yom Kippur War?", span: "1973", cat: "1900s · Middle East", o: ["Israel", "Egypt & Syria"], r: "Resolves on the military position when the ceasefire takes hold, not on the political aftermath.", pts: [
+{ id: "yomkippur", name: "Yom Kippur War", q: "Who wins the Yom Kippur War?", span: "1973", cat: "1900s · Middle East", o: ["Israel", "Egypt & Syria"], c: ["#6AA6FF", "#FF5A52"], r: "Resolves on the military position when the ceasefire takes hold, not on the political aftermath.", pts: [
 ["1973-10-06",70,"Egypt and Syria launch a surprise attack on Yom Kippur; Egyptian forces cross the Suez Canal and overrun the Bar-Lev Line."],
 ["1973-10-07",55,"Syrian armor nearly breaks through on the Golan Heights; Israeli leaders fear the worst."],
 ["1973-10-08",50,"Israel's armored counterattack in Sinai fails with heavy losses."],
@@ -343,7 +345,7 @@ export const WARS = [
 ["1973-10-22",90,"UN Resolution 338 calls for a ceasefire, but fighting continues."],
 ["1973-10-24",93,"Israel completes the encirclement of Egypt's Third Army."],
 ["1973-10-25",100,"US forces go to DEFCON 3 over a Soviet threat to intervene, and the ceasefire takes hold. Market resolves: Israel (militarily)."]]},
-{ id: "iraniraq", name: "Iran-Iraq War", q: "Who wins the Iran-Iraq War?", span: "1980–1988", cat: "1900s · Middle East", o: ["Iraq", "Iran", "Stalemate / ceasefire"], r: "Resolves to the side that takes territory or topples the other's government; a ceasefire on the prewar border resolves Stalemate.", pts: [
+{ id: "iraniraq", name: "Iran-Iraq War", q: "Who wins the Iran-Iraq War?", span: "1980–1988", cat: "1900s · Middle East", o: ["Iraq", "Iran", "Stalemate / ceasefire"], c: ["#FF4B5C", "#5CFFB0", "#C5CDD8"], r: "Resolves to the side that takes territory or topples the other's government; a ceasefire on the prewar border resolves Stalemate.", pts: [
 ["1980-09-22",[60,15],"Iraq invades Iran, hoping to exploit post-revolutionary chaos. Saddam expects a short war."],
 ["1980-10-26",[58,15],"Khorramshahr falls after a month of street fighting; Abadan is besieged."],
 ["1980-12-07",[50,16],"Saddam says Iraq will go on the defensive; the front stalls."],
@@ -361,7 +363,7 @@ export const WARS = [
 ["1988-07-03",[28,12],"USS Vincennes shoots down Iran Air Flight 655."],
 ["1988-07-18",[15,5],"Iran accepts Resolution 598; Khomeini likens it to drinking poison."],
 ["1988-08-20",[0,0],"The ceasefire takes effect on the prewar border. Market resolves: Stalemate / ceasefire."]]},
-{ id: "falklands", name: "Falklands War", q: "Who wins the Falklands War?", span: "1982", cat: "1900s · Americas", o: ["United Kingdom", "Argentina"], r: "Resolves to the side that controls the islands when the fighting ends.", pts: [
+{ id: "falklands", name: "Falklands War", q: "Who wins the Falklands War?", span: "1982", cat: "1900s · Americas", o: ["United Kingdom", "Argentina"], c: ["#FF5C5C", "#8FD6FF"], r: "Resolves to the side that controls the islands when the fighting ends.", pts: [
 ["1982-04-02",55,"Argentina invades the Falklands. Britain's nearest base is Ascension Island, about 3,700 miles away."],
 ["1982-04-05",58,"The Royal Navy task force sails from Portsmouth as Haig's shuttle diplomacy begins."],
 ["1982-04-25",64,"Britain retakes South Georgia."],
@@ -374,7 +376,7 @@ export const WARS = [
 ["1982-06-08",74,"Air strikes on Sir Galahad and Sir Tristram at Fitzroy kill 48."],
 ["1982-06-12",90,"Night attacks take Mount Longdon, Two Sisters and Mount Harriet above Stanley."],
 ["1982-06-14",100,"Argentine forces in Stanley surrender. Market resolves: United Kingdom."]]},
-{ id: "gulf", name: "Gulf War", q: "Who wins the Gulf War?", span: "1990–1991", cat: "1900s · Middle East", o: ["US-led coalition", "Iraq"], r: "Resolves Coalition if Iraq is expelled from Kuwait; Iraq if it keeps Kuwait in any form.", pts: [
+{ id: "gulf", name: "Gulf War", q: "Who wins the Gulf War?", span: "1990–1991", cat: "1900s · Middle East", o: ["US-led coalition", "Iraq"], c: ["#7AABFF", "#FF4B5C"], r: "Resolves Coalition if Iraq is expelled from Kuwait; Iraq if it keeps Kuwait in any form.", pts: [
 ["1990-08-02",50,"Iraq invades Kuwait and overruns it in two days."],
 ["1990-08-07",58,"Operation Desert Shield: US forces deploy to Saudi Arabia."],
 ["1990-11-08",64,"Bush doubles US forces in the Gulf to build an offensive option."],
@@ -388,7 +390,7 @@ export const WARS = [
 ["1991-02-24",95,"The coalition ground offensive begins and Iraqi defenses collapse."],
 ["1991-02-26",98,"Saddam orders a withdrawal as Iraqi forces flee Kuwait City."],
 ["1991-02-28",100,"Ceasefire after 100 hours of ground war. Market resolves: Coalition."]]},
-{ id: "afghanistan", name: "Afghanistan War", q: "Who wins the Afghanistan War?", span: "2001–2021", cat: "2000s · Asia", o: ["US & Afghan government", "Taliban"], r: "Resolves to whoever holds Kabul when US forces leave.", pts: [
+{ id: "afghanistan", name: "Afghanistan War", q: "Who wins the Afghanistan War?", span: "2001–2021", cat: "2000s · Asia", o: ["US & Afghan government", "Taliban"], c: ["#7AABFF", "#F4F7FB"], r: "Resolves to whoever holds Kabul when US forces leave.", pts: [
 ["2001-10-07",70,"US and British strikes on the Taliban begin. Pundits warn of the 'graveyard of empires.'"],
 ["2001-11-13",86,"Northern Alliance forces enter Kabul."],
 ["2001-12-05",90,"The Bonn Agreement names Hamid Karzai interim leader."],
@@ -412,7 +414,7 @@ export const WARS = [
 ["2021-08-13",5,"Herat and Kandahar fall."],
 ["2021-08-15",1,"The Taliban enter Kabul and President Ghani flees."],
 ["2021-08-30",0,"The last US flight leaves Kabul. Market resolves: Taliban."]]},
-{ id: "iraq", name: "Iraq War", q: "Who wins the Iraq War?", span: "2003–2011", cat: "2000s · Middle East", o: ["US & Iraqi government", "Insurgency / regime"], r: "Resolves US & Iraqi government if the post-Saddam government is still standing when US forces leave; later events such as the 2014 rise of ISIS do not count.", pts: [
+{ id: "iraq", name: "Iraq War", q: "Who wins the Iraq War?", span: "2003–2011", cat: "2000s · Middle East", o: ["US & Iraqi government", "Insurgency / regime"], c: ["#7AABFF", "#FF4B5C"], r: "Resolves US & Iraqi government if the post-Saddam government is still standing when US forces leave; later events such as the 2014 rise of ISIS do not count.", pts: [
 ["2003-03-20",80,"The US-led invasion of Iraq begins with 'shock and awe' strikes."],
 ["2003-04-09",88,"Baghdad falls and Saddam's statue is toppled in Firdos Square."],
 ["2003-05-01",88,"Bush declares major combat operations over beneath a 'Mission Accomplished' banner."],
@@ -435,7 +437,7 @@ export const WARS = [
 ["2010-03-07",72,"National elections produce months of deadlock."],
 ["2011-10-21",78,"Obama announces all US troops will leave by year-end."],
 ["2011-12-18",100,"The last US troops leave with the Iraqi government in place. Market resolves: US & Iraqi government."]]},
-{ id: "ukraine", name: "Russia-Ukraine War", q: "Who wins the Russia-Ukraine War?", span: "2022–ongoing", cat: "2000s · Europe", ongoing: true, o: ["Ukraine", "Russia", "Ceasefire / frozen line"], r: "Resolves Ukraine if it restores its pre-2022 lines or better, Russia if it takes all four claimed provinces or forces Kyiv's capitulation; a settlement or ceasefire near the front line resolves Ceasefire / frozen line. Ongoing as of Dec 7, 2026.", pts: [
+{ id: "ukraine", name: "Russia-Ukraine War", q: "Who wins the Russia-Ukraine War?", span: "2022–ongoing", cat: "2000s · Europe", ongoing: true, o: ["Ukraine", "Russia", "Ceasefire / frozen line"], c: ["#5EB0FF", "#FF5A4A", "#C5CDD8"], r: "Resolves Ukraine if it restores its pre-2022 lines or better, Russia if it takes all four claimed provinces or forces Kyiv's capitulation; a settlement or ceasefire near the front line resolves Ceasefire / frozen line. Ongoing as of Dec 7, 2026.", pts: [
 ["2022-02-24",[10,75],"Russia launches its full-scale invasion. Many Western officials expect Kyiv to fall within days."],
 ["2022-02-26",[15,68],"Kyiv holds; Zelensky reportedly says 'I need ammunition, not a ride.'"],
 ["2022-03-29",[20,40],"At talks in Istanbul, Russia announces it will scale back around Kyiv."],
