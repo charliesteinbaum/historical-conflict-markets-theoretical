@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historical Conflict Markets (Theoretical)</title>
+  <meta name="description" content="Historical Conflict Markets (Theoretical): Polymarket-style replays of 21 major wars since 1803. Illustrative estimates, not real market data.">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("hcm-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#market">Skip to the market</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">Illustrative estimates · 1803–2026 · not real markets</p>
+        <h1>Historical Conflict Markets (Theoretical)</h1>
+        <p class="lede">Polymarket-style replays of 21 major wars since 1803: how a betting market might have priced each side as events unfolded, using only what people knew at the time. Theoretical, illustrative estimates; not real market data.</p>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">Light mode</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="market" aria-labelledby="market-heading">
+      <h2 id="market-heading">Pick a war and replay it</h2>
+      <div class="card" id="card">
+        <div class="toolbar">
+          <div class="war-nav">
+            <button type="button" id="prev-war" class="nav-btn" aria-label="Previous war">‹</button>
+            <select id="war-select" class="select" aria-label="Choose a war"></select>
+            <button type="button" id="next-war" class="nav-btn" aria-label="Next war">›</button>
+          </div>
+          <p class="badge">Theoretical market · illustrative estimates, not real market data or real trading</p>
+        </div>
+
+        <div class="title-row">
+          <svg class="mark" viewBox="0 0 58 58" aria-hidden="true">
+            <defs>
+              <clipPath id="mark-clip"><rect width="58" height="58" rx="10"></rect></clipPath>
+            </defs>
+            <g clip-path="url(#mark-clip)">
+              <rect id="mark-a" width="58" height="58"></rect>
+              <path id="mark-b" d="M58 0 L58 58 L0 58 Z"></path>
+              <path id="mark-c" d="M58 22 L58 58 L22 58 Z"></path>
+              <path d="M0 58 L58 0" fill="none" stroke="#ffffff" stroke-width="3"></path>
+            </g>
+          </svg>
+          <div>
+            <p id="cat" class="cat"></p>
+            <h3 id="question" class="question"></h3>
+          </div>
+        </div>
+        <div class="divider"><span>Polymarket-style replay · estimated odds</span></div>
+        <div id="legend" class="legend"></div>
+
+        <div id="chart-box" class="chart-box">
+          <svg id="chart" role="group" aria-label="Estimated probability chart"></svg>
+          <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="chart-meta">
+          <div id="cursor-date" class="cursor-date">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"></circle>
+              <path d="M7 3.5V7l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.3"></path>
+            </svg>
+            <span></span>
+          </div>
+          <div id="ranges" class="seg" role="group" aria-label="Chart range"></div>
+        </div>
+
+        <div class="transport">
+          <button type="button" id="play" class="play" aria-label="Play"></button>
+          <input id="scrub" class="scrub" type="range" aria-label="Timeline" min="0" max="1" value="0">
+          <div id="speeds" class="seg" role="group" aria-label="Playback speed">
+            <span class="speed-label">Speed</span>
+          </div>
+          <p id="status" class="status"></p>
+        </div>
+
+        <div class="event">
+          <div class="event-head">
+            <span id="event-kicker" class="event-kicker"></span>
+            <button type="button" id="unpin" class="linkish" hidden>Back to latest</button>
+          </div>
+          <p id="event-text" class="event-text"></p>
+          <div id="event-deltas" class="deltas"></div>
+          <p class="hint">Tap or hover the dots on the timeline axis to read each development.</p>
+        </div>
+
+        <div id="rows"></div>
+
+        <div class="rules">
+          <p><strong>Rules (theoretical). </strong><span id="rules"></span></p>
+          <p class="fine">Odds are judgment estimates of what a market might have priced given what was known at the time. Events and dates are historical; prices, Yes/No buttons and changes are illustrative only. The change beside each price is the move at the latest development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">How these odds were estimated</h2>
+      <ul class="method">
+        <li>Every event and date is real history. The probabilities are judgment estimates, not data: no market existed for these wars.</li>
+        <li>Each price aims at what informed traders of the day would have paid given contemporary beliefs, not hindsight: an expected short war in 1914, a quick Soviet collapse in 1941, Western doubts about Japan in 1904, fear for Israel in May 1967.</li>
+        <li>Prices move in steps at battles, entries into the war, collapses, elections and peace talks, the way live-event markets jump on news. Between developments the price is held flat.</li>
+        <li>Outcomes sum to 100% at every point. A third outcome (draw, armistice, negotiated peace, frozen line) is listed where a real market would plausibly have offered one.</li>
+        <li>Each market resolves on the rule shown under it. Russia-Ukraine is ongoing as of Dec 7, 2026 and is unresolved.</li>
+      </ul>
+      <aside class="callout" role="note">
+        <p>Theoretical and illustrative. No real market data, no trading, and no link to any real prediction market.</p>
+      </aside>
+    </section>
+
+    <section id="markets" aria-labelledby="markets-heading">
+      <h2 id="markets-heading">Markets in this tool</h2>
+      <div class="table-scroll">
+        <table id="market-table">
+          <caption>Select a row to open that war. Results follow each market’s rule. Odds are illustrative.</caption>
+          <thead>
+            <tr>
+              <th scope="col">War</th>
+              <th scope="col">Years</th>
+              <th scope="col">Outcomes</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Odds are illustrative estimates, not real market data and not an offer to trade.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="wrap">This page needs JavaScript to replay the markets. The odds are illustrative estimates, not real market data.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
