@@ -1,4 +1,4 @@
-import { WARS } from "./data.js";
+import { WARS } from "./data.js?v=3";
 import {
   DAY,
   SPEEDS,
@@ -15,7 +15,7 @@ import {
   fmtP,
   cents,
   move,
-} from "./model.js";
+} from "./model.js?v=3";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const INITIAL = Math.max(0, WARS.findIndex((w) => w.id === "civilwar"));
@@ -36,6 +36,18 @@ let raf = 0;
 const seriesCache = new Map();
 
 const $ = (id) => document.getElementById(id);
+
+function bind(el, type, fn) {
+  if (el) el.addEventListener(type, fn);
+}
+
+function setText(el, value) {
+  if (el) el.textContent = value;
+}
+
+function child(parent, selector) {
+  return parent ? parent.querySelector(selector) : null;
+}
 
 const els = {
   select: $("war-select"),
@@ -130,7 +142,8 @@ function selectWar(i, opts = {}) {
   state.pinT = null;
   state.hl = null;
   render();
-  if (opts.scroll) document.getElementById("market").scrollIntoView({ behavior: "smooth", block: "start" });
+  const market = document.getElementById("market");
+  if (opts.scroll && market) market.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function togglePlay() {
@@ -169,6 +182,7 @@ function pointerSample(e) {
 }
 
 function timeAt(sample, L) {
+  if (!els.svg) return null;
   const rect = els.svg.getBoundingClientRect();
   if (!rect.width || !rect.height) return null;
   const px = (sample.x - rect.left) * (L.W / rect.width);
@@ -204,6 +218,7 @@ function onPointerDown(sample) {
 }
 
 function ensureLegend(war, colors) {
+  if (!els.legend) return;
   if (els.legend.dataset.war === war.id) return;
   els.legend.dataset.war = war.id;
   els.legend.replaceChildren();
@@ -224,6 +239,7 @@ function ensureLegend(war, colors) {
 }
 
 function ensureRanges(labels) {
+  if (!els.ranges) return;
   const key = labels.join("|");
   if (els.ranges.dataset.key === key) return;
   els.ranges.dataset.key = key;
@@ -241,6 +257,7 @@ function ensureRanges(labels) {
 }
 
 function ensureRows(war, colors) {
+  if (!els.rows) return;
   if (els.rows.dataset.war === war.id) return;
   els.rows.dataset.war = war.id;
   els.rows.replaceChildren();
@@ -283,6 +300,7 @@ function ensureRows(war, colors) {
 }
 
 function ensureDeltas(war, colors) {
+  if (!els.deltas) return;
   if (els.deltas.dataset.war === war.id) return;
   els.deltas.dataset.war = war.id;
   els.deltas.replaceChildren();
@@ -301,6 +319,7 @@ function ensureDeltas(war, colors) {
 
 function renderChart(L, colors) {
   const { svg } = els;
+  if (!svg) return;
   svg.setAttribute("viewBox", "0 0 " + L.W + " " + L.H);
   svg.style.height = L.H + "px";
   svg.setAttribute("aria-label", L.war.q + ". Estimated probability chart. Illustrative, not a real market.");
@@ -372,6 +391,7 @@ function renderChart(L, colors) {
 
 function renderTooltip(L) {
   const tip = els.tip;
+  if (!tip) return;
   if (!L.showCross) {
     tip.hidden = true;
     tip.replaceChildren();
@@ -402,7 +422,7 @@ function renderTooltip(L) {
     tip.appendChild(row);
   });
 
-  const boxW = els.box.clientWidth || L.W;
+  const boxW = (els.box && els.box.clientWidth) || L.W;
   const scale = boxW / L.W;
   const px = L.x(L.T) * scale;
   const tipW = tip.offsetWidth || 180;
@@ -417,8 +437,9 @@ function renderTooltip(L) {
 }
 
 function renderMark(count, colors) {
-  els.markA.setAttribute("fill", colors[0]);
-  els.markB.setAttribute("fill", colors[1]);
+  if (els.markA) els.markA.setAttribute("fill", colors[0]);
+  if (els.markB) els.markB.setAttribute("fill", colors[1]);
+  if (!els.markC) return;
   els.markC.setAttribute("fill", colors[2] || colors[1]);
   els.markC.style.display = count > 2 ? "" : "none";
 }
@@ -428,70 +449,82 @@ function render() {
   const colors = palette();
   const { war } = L;
 
-  if (els.select.value !== war.id) els.select.value = war.id;
-  els.select.title = war.span + " · " + war.name;
-  els.cat.replaceChildren(document.createTextNode("Wars · " + war.cat + " · "));
-  const years = document.createElement("span");
-  years.className = "years";
-  years.textContent = war.span;
-  els.cat.appendChild(years);
-  els.question.textContent = war.q;
+  if (els.select) {
+    if (els.select.value !== war.id) els.select.value = war.id;
+    els.select.title = war.span + " · " + war.name;
+  }
+  if (els.cat) {
+    els.cat.replaceChildren(document.createTextNode("Wars · " + war.cat + " · "));
+    const years = document.createElement("span");
+    years.className = "years";
+    years.textContent = war.span;
+    els.cat.appendChild(years);
+  }
+  setText(els.question, war.q);
   renderMark(war.o.length, colors);
 
   ensureLegend(war, colors);
-  [...els.legend.children].forEach((item, i) => {
-    item.querySelector(".dot").style.background = colors[i];
-    item.querySelector(".legend-pct").textContent = fmtP(L.ev.v[i]);
+  if (els.legend) [...els.legend.children].forEach((item, i) => {
+    const dot = child(item, ".dot");
+    const pct = child(item, ".legend-pct");
+    if (dot) dot.style.background = colors[i];
+    setText(pct, fmtP(L.ev.v[i]));
   });
 
   renderChart(L, colors);
   renderTooltip(L);
 
-  els.cursor.querySelector("span").textContent = fmtDate(L.T);
+  setText(child(els.cursor, "span"), fmtDate(L.T));
   const labels = [...L.ranges.map((r) => r[0]), "All"];
   ensureRanges(labels);
-  [...els.ranges.children].forEach((btn) => {
+  if (els.ranges) [...els.ranges.children].forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.textContent === state.range));
   });
 
-  els.play.setAttribute("aria-label", state.playing ? "Pause" : "Play");
-  els.play.replaceChildren();
-  if (state.playing) {
-    const pause = svgEl("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" }, els.play);
-    svgEl("rect", { x: 2, y: 1, width: 3.5, height: 12, fill: "currentColor" }, pause);
-    svgEl("rect", { x: 8.5, y: 1, width: 3.5, height: 12, fill: "currentColor" }, pause);
-  } else {
-    const play = svgEl("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" }, els.play);
-    svgEl("path", { d: "M3 1.5L12.5 7L3 12.5Z", fill: "currentColor" }, play);
+  if (els.play) {
+    els.play.setAttribute("aria-label", state.playing ? "Pause" : "Play");
+    els.play.replaceChildren();
+    if (state.playing) {
+      const pause = svgEl("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" }, els.play);
+      svgEl("rect", { x: 2, y: 1, width: 3.5, height: 12, fill: "currentColor" }, pause);
+      svgEl("rect", { x: 8.5, y: 1, width: 3.5, height: 12, fill: "currentColor" }, pause);
+    } else {
+      const play = svgEl("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" }, els.play);
+      svgEl("path", { d: "M3 1.5L12.5 7L3 12.5Z", fill: "currentColor" }, play);
+    }
   }
 
-  els.scrub.min = String(L.start);
-  els.scrub.max = String(L.end);
-  els.scrub.step = String(Math.max(1, Math.round(L.span / 1000)));
-  if (document.activeElement !== els.scrub) els.scrub.value = String(state.now);
-  els.scrub.setAttribute("aria-valuetext", fmtDate(state.now));
+  if (els.scrub) {
+    els.scrub.min = String(L.start);
+    els.scrub.max = String(L.end);
+    els.scrub.step = String(Math.max(1, Math.round(L.span / 1000)));
+    if (document.activeElement !== els.scrub) els.scrub.value = String(state.now);
+    els.scrub.setAttribute("aria-valuetext", fmtDate(state.now));
+  }
 
-  [...els.speeds.querySelectorAll("button")].forEach((btn) => {
+  if (els.speeds) [...els.speeds.querySelectorAll("button")].forEach((btn) => {
     btn.setAttribute("aria-pressed", String(Number(btn.dataset.dur) === state.dur));
   });
 
   const resolved = !war.ongoing && state.now >= L.end;
-  els.status.textContent = statusText(war, state.now, L.end, state.playing);
-  els.status.classList.toggle("resolved", resolved);
+  setText(els.status, statusText(war, state.now, L.end, state.playing));
+  if (els.status) els.status.classList.toggle("resolved", resolved);
 
   const crossLabel = L.showCross ? "Development as of this date" : "Latest development";
-  els.kicker.textContent = crossLabel + " · " + fmtDate(L.ev.t);
-  els.unpin.hidden = state.pinT === null;
-  els.eventText.textContent = L.ev.text;
-  els.eventText.setAttribute("aria-live", state.playing ? "off" : "polite");
+  setText(els.kicker, crossLabel + " · " + fmtDate(L.ev.t));
+  if (els.unpin) els.unpin.hidden = state.pinT === null;
+  setText(els.eventText, L.ev.text);
+  if (els.eventText) els.eventText.setAttribute("aria-live", state.playing ? "off" : "polite");
 
   ensureDeltas(war, colors);
-  [...els.deltas.children].forEach((item, i) => {
-    item.querySelector(".dot").style.background = colors[i];
+  if (els.deltas) [...els.deltas.children].forEach((item, i) => {
+    const dot = child(item, ".dot");
+    if (dot) dot.style.background = colors[i];
     const before = L.prev ? L.prev.v[i] : null;
     const after = L.ev.v[i];
     const dd = move(before, after);
-    const text = item.querySelector("span");
+    const text = child(item, "span");
+    if (!text) return;
     text.replaceChildren();
     const strong = document.createElement("b");
     strong.textContent = before === null ? "opens at " + fmtP(after) : fmtP(before) + " → " + fmtP(after);
@@ -505,23 +538,27 @@ function render() {
   });
 
   ensureRows(war, colors);
-  [...els.rows.children].forEach((row, i) => {
-    row.querySelector(".dot").style.background = colors[i];
+  if (els.rows) [...els.rows.children].forEach((row, i) => {
+    const dot = child(row, ".dot");
+    if (dot) dot.style.background = colors[i];
     const v = L.ev.v[i];
     const dd = L.prev ? move(L.prev.v[i], v) : 0;
     const c = cents(v);
-    row.querySelector(".big").textContent = fmtP(v);
-    const delta = row.querySelector(".delta");
-    delta.textContent = dd !== 0 ? (dd > 0 ? "▲ " : "▼ ") + Math.abs(dd) + "%" : "";
-    delta.className = "delta" + (dd > 0 ? " up" : dd < 0 ? " down" : "");
-    row.querySelector(".quote.yes").textContent = "Yes " + c.yes + "¢";
-    row.querySelector(".quote.no").textContent = "No " + c.no + "¢";
+    setText(child(row, ".big"), fmtP(v));
+    const delta = child(row, ".delta");
+    if (delta) {
+      delta.textContent = dd !== 0 ? (dd > 0 ? "▲ " : "▼ ") + Math.abs(dd) + "%" : "";
+      delta.className = "delta" + (dd > 0 ? " up" : dd < 0 ? " down" : "");
+    }
+    setText(child(row, ".quote.yes"), "Yes " + c.yes + "¢");
+    setText(child(row, ".quote.no"), "No " + c.no + "¢");
   });
 
-  els.rules.textContent = war.r;
+  setText(els.rules, war.r);
 }
 
 function buildChrome() {
+  if (!els.select || !els.speeds) return;
   for (const w of WARS) {
     const opt = document.createElement("option");
     opt.value = w.id;
@@ -549,14 +586,14 @@ function init() {
   buildChrome();
   state.now = seriesOf(WARS[state.wi])[seriesOf(WARS[state.wi]).length - 1].t;
 
-  els.prev.addEventListener("click", () => selectWar(state.wi - 1));
-  els.next.addEventListener("click", () => selectWar(state.wi + 1));
-  els.select.addEventListener("change", () => {
+  bind(els.prev, "click", () => selectWar(state.wi - 1));
+  bind(els.next, "click", () => selectWar(state.wi + 1));
+  bind(els.select, "change", () => {
     const i = WARS.findIndex((w) => w.id === els.select.value);
     if (i >= 0) selectWar(i);
   });
-  els.play.addEventListener("click", togglePlay);
-  els.scrub.addEventListener("input", () => {
+  bind(els.play, "click", togglePlay);
+  bind(els.scrub, "input", () => {
     state.playing = false;
     stopLoop();
     state.pinT = null;
@@ -564,13 +601,13 @@ function init() {
     state.now = Number(els.scrub.value);
     render();
   });
-  els.unpin.addEventListener("click", () => {
+  bind(els.unpin, "click", () => {
     state.pinT = null;
     render();
   });
-  els.svg.addEventListener("pointermove", (e) => onPointerMove(pointerSample(e)));
-  els.svg.addEventListener("pointerdown", (e) => onPointerDown(pointerSample(e)));
-  els.svg.addEventListener("pointerleave", (e) => {
+  bind(els.svg, "pointermove", (e) => onPointerMove(pointerSample(e)));
+  bind(els.svg, "pointerdown", (e) => onPointerDown(pointerSample(e)));
+  bind(els.svg, "pointerleave", (e) => {
     if ((e.pointerType || "mouse") !== "mouse") return;
     if (state.hoverT === null) return;
     state.hoverT = null;
