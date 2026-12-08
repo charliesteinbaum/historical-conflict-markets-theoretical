@@ -1,4 +1,4 @@
-import { WARS } from "./data.js?v=3";
+import { WARS } from "./data.js?v=4";
 import {
   DAY,
   SPEEDS,
@@ -15,7 +15,7 @@ import {
   fmtP,
   cents,
   move,
-} from "./model.js?v=3";
+} from "./model.js?v=4";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const INITIAL = Math.max(0, WARS.findIndex((w) => w.id === "civilwar"));

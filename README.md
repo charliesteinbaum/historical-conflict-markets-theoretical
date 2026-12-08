@@ -1,6 +1,6 @@
-# Historical Conflict Markets (Theoretical)
+# Historical Conflict Probabilities (Research Purposes Only)
 
-A static Polymarket-style replay of 21 major wars from 1803 through 2026. Pick a war, scrub the timeline, and watch estimated odds move as real events unfold. The page opens on the US Civil War.
+A static Polymarket-style replay of 21 major historical conflicts from 1803 through 2026. Pick a war, scrub the timeline, and watch estimated odds move as real events unfold. The page opens on the US Civil War.
 
 **The odds are illustrative.** They are judgment estimates of what a market might have priced with the information available at the time. They are not real market data, not real trades, and not a prediction market.
 
